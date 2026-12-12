@@ -49,7 +49,7 @@
             this.rvReportes.Margin = new System.Windows.Forms.Padding(4);
             this.rvReportes.Name = "rvReportes";
             this.rvReportes.ServerReport.BearerToken = null;
-            this.rvReportes.Size = new System.Drawing.Size(1033, 488);
+            this.rvReportes.Size = new System.Drawing.Size(1033, 739);
             this.rvReportes.TabIndex = 1;
             this.rvReportes.Load += new System.EventHandler(this.rvReportes_Load);
             // 
@@ -79,7 +79,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1067, 554);
+            this.ClientSize = new System.Drawing.Size(1067, 802);
             this.Controls.Add(this.btnReset);
             this.Controls.Add(this.btnEnter);
             this.Controls.Add(this.rvReportes);

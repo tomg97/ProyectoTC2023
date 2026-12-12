@@ -138,4 +138,7 @@
   <data name="btnSelect" xml:space="preserve">
     <value>Seleccionar</value>
   </data>
+  <data name="FrmDespacho" xml:space="preserve">
+    <value>Despacho</value>
+  </data>
 </root>

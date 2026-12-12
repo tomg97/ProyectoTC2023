@@ -11,4 +11,5 @@
   <data name="lblOrdenes" xml:space="preserve"><value>Unpaid orders</value></data>
   <data name="btnRechazar" xml:space="preserve"><value>Reject</value></data>
   <data name="btnPago" xml:space="preserve"><value>Make Payment</value></data>
+  <data name="FrmPagoProveedor" xml:space="preserve"><value>Supplier payment</value></data>
 </root>

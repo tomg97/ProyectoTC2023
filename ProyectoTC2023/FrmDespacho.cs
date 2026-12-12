@@ -10,6 +10,7 @@ using System.ComponentModel;
 using System.Data;
 using System.Drawing;
 using System.Linq;
+using System.Resources;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -80,6 +81,8 @@ namespace ProyectoTC2023 {
             gbSeleccionFactura.Text = Lang.gbSeleccionFactura;
             btnSelect.Text = Lang.btnSelect;
             gbVisualizador.Text = Lang.gbVisualizador;
+            var resourceManager = new ResourceManager("ProyectoTC2023.FrmDespacho", typeof(FrmDespacho).Assembly);
+            this.Text = resourceManager.GetString("FrmDespacho");
         }
     }
 }

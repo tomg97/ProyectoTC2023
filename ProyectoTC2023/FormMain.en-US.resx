@@ -3777,4 +3777,7 @@
   <data name="tsmiRecepcionProductos" xml:space="preserve">
     <value>Merchandise Intake</value>
   </data>
+  <data name="FormMain" xml:space="preserve">
+    <value>ComercializAR</value>
+  </data>
 </root>

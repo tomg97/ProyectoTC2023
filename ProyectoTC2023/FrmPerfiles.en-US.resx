@@ -133,7 +133,7 @@
     <value>Save</value>
   </data>
   <data name="FrmPerfiles" xml:space="preserve">
-    <value>Profiles module</value>
+    <value>Profiles and permissions</value>
   </data>
   <data name="gbConfigFamilia" xml:space="preserve">
     <value>Configure Family</value>

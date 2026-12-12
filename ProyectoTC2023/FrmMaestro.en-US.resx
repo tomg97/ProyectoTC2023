@@ -148,7 +148,7 @@
     <value>Serialize</value>
   </data>
   <data name="FrmMaestro" xml:space="preserve">
-    <value>Master records module</value>
+    <value>Master data</value>
   </data>
   <data name="grpCliente" xml:space="preserve">
     <value>Client</value>

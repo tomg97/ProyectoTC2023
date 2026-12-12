@@ -56,13 +56,43 @@ namespace DAL.Metodos {
             try {
                 using (SqlConnection connection = new SqlConnection(_connectionString)) {
                     connection.Open();
-                    SqlDataAdapter adapter = new SqlDataAdapter("Select * FROM CambiosUsuarios", connection);
+                    const string sql = @"
+                        SELECT id, tipoOperacion, descripcion, fecha, dni, nomUsu, nombre, apellido,
+                               email, telefono, nomUsuVigente, bloqueado, idioma, pass, dvh
+                        FROM CambiosUsuarios
+                        ORDER BY TRY_CONVERT(datetime, fecha, 120) DESC, id DESC";
+                    SqlDataAdapter adapter = new SqlDataAdapter(sql, connection);
                     adapter.Fill(resultado);
                 }
             } catch (Exception ex) {
                 Console.WriteLine("An error occurred: " + ex.Message);
             }
             return resultado;
+        }
+
+        public (bool ok, string mensaje) restaurarCambioUsuario(int idCambio) {
+            try {
+                using (SqlConnection connection = new SqlConnection(_connectionString)) {
+                    SqlCommand command = new SqlCommand("RestaurarUsuarioDesdeCambio", connection);
+                    command.CommandType = CommandType.StoredProcedure;
+                    command.Parameters.AddWithValue("@idCambio", idCambio);
+                    SqlParameter resultParam = new SqlParameter("@Result", SqlDbType.Int) {
+                        Direction = ParameterDirection.Output
+                    };
+                    SqlParameter mensajeParam = new SqlParameter("@Mensaje", SqlDbType.NVarChar, 500) {
+                        Direction = ParameterDirection.Output
+                    };
+                    command.Parameters.Add(resultParam);
+                    command.Parameters.Add(mensajeParam);
+                    connection.Open();
+                    command.ExecuteNonQuery();
+                    int codigo = resultParam.Value != DBNull.Value ? Convert.ToInt32(resultParam.Value) : 0;
+                    string mensaje = mensajeParam.Value != DBNull.Value ? mensajeParam.Value.ToString() : string.Empty;
+                    return (codigo == 1, mensaje);
+                }
+            } catch (Exception ex) {
+                return (false, ex.Message);
+            }
         }
 
         public void crearEntradaBitacora(MensajeEvento mensaje) {

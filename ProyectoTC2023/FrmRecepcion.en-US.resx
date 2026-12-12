@@ -16,5 +16,5 @@
   <data name="btnRechazar" xml:space="preserve"><value>Reject</value></data>
   <data name="btnRechazadas" xml:space="preserve"><value>Rejected</value></data>
   <data name="btnPendientes" xml:space="preserve"><value>Pending</value></data>
-  <data name="FrmRecepcion" xml:space="preserve"><value>Reception</value></data>
+  <data name="FrmRecepcion" xml:space="preserve"><value>Product reception</value></data>
 </root>

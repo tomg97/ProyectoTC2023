@@ -124,7 +124,7 @@
     <value>Venta</value>
   </data>
   <data name="FrmClientes" xml:space="preserve">
-    <value>Módulo Clientes</value>
+    <value>Clientes</value>
   </data>
   <data name="gbDatosPago" xml:space="preserve">
     <value>Ingresar Datos Pago</value>

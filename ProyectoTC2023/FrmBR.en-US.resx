@@ -136,4 +136,7 @@
   <data name="lblRestore" xml:space="preserve">
     <value>Restore</value>
   </data>
+  <data name="FrmBR" xml:space="preserve">
+    <value>Backup and restore</value>
+  </data>
 </root>

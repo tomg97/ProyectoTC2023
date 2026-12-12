@@ -167,10 +167,11 @@ namespace DAL.Metodos {
                 using (SqlConnection connection = new SqlConnection(_connectionString)) {
                     SqlCommand command = new SqlCommand("CambioContraseña", connection);
                     command.CommandType = CommandType.StoredProcedure;
-                    Usuario usuario = SingletonSesion.getInstance.getUsuarioActual();
+                    Usuario usuario = devolverUsuarioNomUsu(SingletonSesion.getInstance.getUsuarioActual().nomUsu);
                     command.Parameters.AddWithValue("@nomUsu", usuario.nomUsu);
                     command.Parameters.AddWithValue("@pass", passActual);
                     command.Parameters.AddWithValue("@passNueva", passNueva);
+                    usuario.pass = passNueva;
                     command.Parameters.AddWithValue("@dvh", calcularDVH(usuario)); 
                     command.Parameters.Add("@Result", SqlDbType.Int).Direction = ParameterDirection.Output;
 
@@ -249,6 +250,7 @@ namespace DAL.Metodos {
                 Console.WriteLine("An error occurred: " + ex.Message);
             }
         }
+
 
         public string calcularDVH(Usuario usuario) {
             StringBuilder sb = new StringBuilder();

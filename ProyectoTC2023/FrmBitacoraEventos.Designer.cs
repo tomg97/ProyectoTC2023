@@ -53,7 +53,7 @@
             this.dgvBitacora.Margin = new System.Windows.Forms.Padding(4);
             this.dgvBitacora.Name = "dgvBitacora";
             this.dgvBitacora.RowHeadersWidth = 51;
-            this.dgvBitacora.Size = new System.Drawing.Size(1052, 540);
+            this.dgvBitacora.Size = new System.Drawing.Size(1057, 540);
             this.dgvBitacora.TabIndex = 0;
             this.dgvBitacora.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvBitacora_CellClick);
             this.dgvBitacora.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvBitacora_CellContentClick);
@@ -65,7 +65,7 @@
             this.cbNomUsuBit.Location = new System.Drawing.Point(15, 48);
             this.cbNomUsuBit.Margin = new System.Windows.Forms.Padding(4);
             this.cbNomUsuBit.Name = "cbNomUsuBit";
-            this.cbNomUsuBit.Size = new System.Drawing.Size(160, 33);
+            this.cbNomUsuBit.Size = new System.Drawing.Size(175, 33);
             this.cbNomUsuBit.TabIndex = 2;
             // 
             // cbCriticidadBit
@@ -76,7 +76,7 @@
             "1",
             "2",
             "3"});
-            this.cbCriticidadBit.Location = new System.Drawing.Point(485, 48);
+            this.cbCriticidadBit.Location = new System.Drawing.Point(490, 48);
             this.cbCriticidadBit.Margin = new System.Windows.Forms.Padding(4);
             this.cbCriticidadBit.Name = "cbCriticidadBit";
             this.cbCriticidadBit.Size = new System.Drawing.Size(113, 33);
@@ -85,7 +85,7 @@
             // dtpHasta
             // 
             this.dtpHasta.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dtpHasta.Location = new System.Drawing.Point(841, 46);
+            this.dtpHasta.Location = new System.Drawing.Point(846, 48);
             this.dtpHasta.Margin = new System.Windows.Forms.Padding(4);
             this.dtpHasta.Name = "dtpHasta";
             this.dtpHasta.Size = new System.Drawing.Size(224, 30);
@@ -94,7 +94,7 @@
             // dtpDesde
             // 
             this.dtpDesde.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dtpDesde.Location = new System.Drawing.Point(608, 46);
+            this.dtpDesde.Location = new System.Drawing.Point(613, 48);
             this.dtpDesde.Margin = new System.Windows.Forms.Padding(4);
             this.dtpDesde.Name = "dtpDesde";
             this.dtpDesde.Size = new System.Drawing.Size(225, 30);
@@ -110,7 +110,7 @@
             "Producto",
             "Usuarios",
             "Venta"});
-            this.cbModuloBit.Location = new System.Drawing.Point(193, 48);
+            this.cbModuloBit.Location = new System.Drawing.Point(198, 48);
             this.cbModuloBit.Margin = new System.Windows.Forms.Padding(4);
             this.cbModuloBit.Name = "cbModuloBit";
             this.cbModuloBit.Size = new System.Drawing.Size(133, 33);
@@ -120,7 +120,7 @@
             // 
             this.lblNomUsuBit.AutoSize = true;
             this.lblNomUsuBit.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblNomUsuBit.Location = new System.Drawing.Point(13, 11);
+            this.lblNomUsuBit.Location = new System.Drawing.Point(8, 11);
             this.lblNomUsuBit.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblNomUsuBit.Name = "lblNomUsuBit";
             this.lblNomUsuBit.Size = new System.Drawing.Size(177, 25);
@@ -131,7 +131,7 @@
             // 
             this.lblMBit.AutoSize = true;
             this.lblMBit.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblMBit.Location = new System.Drawing.Point(188, 11);
+            this.lblMBit.Location = new System.Drawing.Point(193, 11);
             this.lblMBit.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblMBit.Name = "lblMBit";
             this.lblMBit.Size = new System.Drawing.Size(77, 25);
@@ -142,7 +142,7 @@
             // 
             this.lblCABit.AutoSize = true;
             this.lblCABit.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblCABit.Location = new System.Drawing.Point(480, 11);
+            this.lblCABit.Location = new System.Drawing.Point(485, 11);
             this.lblCABit.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblCABit.Name = "lblCABit";
             this.lblCABit.Size = new System.Drawing.Size(93, 25);
@@ -153,7 +153,7 @@
             // 
             this.lblFechaDesdeBit.AutoSize = true;
             this.lblFechaDesdeBit.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblFechaDesdeBit.Location = new System.Drawing.Point(603, 11);
+            this.lblFechaDesdeBit.Location = new System.Drawing.Point(608, 11);
             this.lblFechaDesdeBit.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblFechaDesdeBit.Name = "lblFechaDesdeBit";
             this.lblFechaDesdeBit.Size = new System.Drawing.Size(69, 25);
@@ -164,7 +164,7 @@
             // 
             this.lblFechaHastaBit.AutoSize = true;
             this.lblFechaHastaBit.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblFechaHastaBit.Location = new System.Drawing.Point(836, 11);
+            this.lblFechaHastaBit.Location = new System.Drawing.Point(841, 11);
             this.lblFechaHastaBit.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblFechaHastaBit.Name = "lblFechaHastaBit";
             this.lblFechaHastaBit.Size = new System.Drawing.Size(63, 25);
@@ -174,10 +174,10 @@
             // btnLookBit
             // 
             this.btnLookBit.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnLookBit.Location = new System.Drawing.Point(1073, 46);
+            this.btnLookBit.Location = new System.Drawing.Point(1078, 13);
             this.btnLookBit.Margin = new System.Windows.Forms.Padding(4);
             this.btnLookBit.Name = "btnLookBit";
-            this.btnLookBit.Size = new System.Drawing.Size(101, 41);
+            this.btnLookBit.Size = new System.Drawing.Size(101, 63);
             this.btnLookBit.TabIndex = 14;
             this.btnLookBit.Text = "Buscar";
             this.btnLookBit.UseVisualStyleBackColor = true;
@@ -240,10 +240,10 @@
             // btnLimpiar
             // 
             this.btnLimpiar.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnLimpiar.Location = new System.Drawing.Point(1182, 46);
+            this.btnLimpiar.Location = new System.Drawing.Point(1078, 89);
             this.btnLimpiar.Margin = new System.Windows.Forms.Padding(4);
             this.btnLimpiar.Name = "btnLimpiar";
-            this.btnLimpiar.Size = new System.Drawing.Size(101, 41);
+            this.btnLimpiar.Size = new System.Drawing.Size(101, 67);
             this.btnLimpiar.TabIndex = 21;
             this.btnLimpiar.Text = "Limpiar";
             this.btnLimpiar.UseVisualStyleBackColor = true;
@@ -259,7 +259,7 @@
             "Producto",
             "Usuarios",
             "Venta"});
-            this.cbEventoEnum.Location = new System.Drawing.Point(336, 48);
+            this.cbEventoEnum.Location = new System.Drawing.Point(341, 48);
             this.cbEventoEnum.Margin = new System.Windows.Forms.Padding(4);
             this.cbEventoEnum.Name = "cbEventoEnum";
             this.cbEventoEnum.Size = new System.Drawing.Size(133, 33);
@@ -270,13 +270,12 @@
             // 
             this.lblEvento.AutoSize = true;
             this.lblEvento.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblEvento.Location = new System.Drawing.Point(331, 11);
+            this.lblEvento.Location = new System.Drawing.Point(336, 11);
             this.lblEvento.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblEvento.Name = "lblEvento";
             this.lblEvento.Size = new System.Drawing.Size(73, 25);
             this.lblEvento.TabIndex = 23;
             this.lblEvento.Text = "Evento";
-            this.lblEvento.Visible = false;
             // 
             // FrmBitacoraEventos
             // 

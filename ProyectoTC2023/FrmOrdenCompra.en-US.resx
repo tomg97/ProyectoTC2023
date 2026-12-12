@@ -15,5 +15,5 @@
   <data name="labelCotizaciones" xml:space="preserve"><value>Quotations: </value></data>
   <data name="labelTitulo" xml:space="preserve"><value>Generate purchase order</value></data>
   <data name="lblSubtotal" xml:space="preserve"><value>Subtotal:</value></data>
-  <data name="FrmOrdenCompra" xml:space="preserve"><value>Purchase Order</value></data>
+  <data name="FrmOrdenCompra" xml:space="preserve"><value>Purchase order</value></data>
 </root>

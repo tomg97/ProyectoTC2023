@@ -147,8 +147,8 @@
   <data name="lblApellidoBit" xml:space="preserve">
     <value>Last Name</value>
   </data>
-  <data name="FrmBitacora" xml:space="preserve">
-    <value>Logs Explorer</value>
+  <data name="FrmBitacoraEventos" xml:space="preserve">
+    <value>Event log</value>
   </data>
   <data name="lblEvento" xml:space="preserve">
     <value>Event</value>

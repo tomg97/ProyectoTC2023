@@ -132,4 +132,7 @@
   <data name="lblUsu" xml:space="preserve">
     <value>Username</value>
   </data>
+  <data name="LoginForm" xml:space="preserve">
+    <value>Sign in</value>
+  </data>
 </root>
