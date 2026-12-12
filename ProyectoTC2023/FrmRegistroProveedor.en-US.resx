@@ -19,4 +19,5 @@
   <data name="labelCuit" xml:space="preserve"><value>Tax ID:</value></data>
   <data name="btnAgregar" xml:space="preserve"><value>Register</value></data>
   <data name="labelTitulo" xml:space="preserve"><value>Register supplier</value></data>
+  <data name="FrmRegistroProveedor" xml:space="preserve"><value>Supplier registration</value></data>
 </root>

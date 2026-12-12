@@ -84,6 +84,15 @@ namespace BLL.Metodos {
             return resultado;
         }
 
+        public string restaurarCambioUsuario(int idCambio) {
+            var resultado = manejaDbBitacora.restaurarCambioUsuario(idCambio);
+            if (resultado.ok) {
+                new ManejaDbUsuarios().actualizarDVV();
+                persistirMensajeLogged(EventoEnum.RollbackCambioOk, Modulo.Bitacora, 1);
+            }
+            return resultado.mensaje;
+        }
+
         public Usuario lookupUsuario(string username) {
             ManejaDbUsuarios manejaDbUsuarios = new ManejaDbUsuarios();
             return manejaDbUsuarios.devolverUsuarioNomUsu(username);

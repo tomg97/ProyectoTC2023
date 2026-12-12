@@ -1,13 +1,8 @@
 ﻿using BLL.Metodos;
 using CUL.Entidades;
 using System;
-using System.Collections.Generic;
-using System.ComponentModel;
 using System.Data;
-using System.Drawing;
-using System.Linq;
 using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Resources;
 using Servicios.Idioma;
@@ -17,7 +12,8 @@ namespace ProyectoTC2023 {
     public partial class FrmControlCambios : Form {
         BitacoraBLL bitacoraBLL;
         DataTable cambios;
-        ManejaUsuarios usuarioSvc = new ManejaUsuarios();
+        Mensajeria mensajeria = new Mensajeria();
+
         public FrmControlCambios() {
             InitializeComponent();
             bitacoraBLL = new BitacoraBLL();
@@ -32,62 +28,125 @@ namespace ProyectoTC2023 {
             dataGridView1.ReadOnly = true;
             dataGridView1.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
 
-            /*foreach (DataRow dr in cambios.Rows) // search whole table
-            {
-                dr["fecha"] = new DateTime(long.Parse(dr["fecha"].ToString()));
-            }*/
-
             DataGridViewButtonColumn restoreButton = new DataGridViewButtonColumn();
             restoreButton.Name = "restaurar";
-            restoreButton.Text = "restaurar";
+            restoreButton.Text = "Restaurar";
             restoreButton.UseColumnTextForButtonValue = true;
 
-            int columnIndex = 0;
             if (dataGridView1.Columns["restaurar"] == null) {
-                dataGridView1.Columns.Insert(columnIndex, restoreButton);
+                dataGridView1.Columns.Insert(0, restoreButton);
             }
 
             actualizarIdioma();
+            enlazarCambios();
+        }
+
+        private void enlazarCambios() {
+            dataGridView1.DataSource = cambios;
+            configurarColumnasGrilla();
+        }
+
+        private void recargarCambios() {
+            cambios = bitacoraBLL.traerTodaBitacoraCambios();
+            enlazarCambios();
+        }
+
+        private void configurarColumnasGrilla() {
+            if (dataGridView1.Columns["restaurar"] == null) {
+                return;
+            }
+
+            string[] ocultas = { "id", "pass", "dvh", "bloqueado", "idioma", "nomUsuVigente" };
+            foreach (string col in ocultas) {
+                if (dataGridView1.Columns[col] != null) {
+                    dataGridView1.Columns[col].Visible = false;
+                }
+            }
+
+            if (dataGridView1.Columns["tipoOperacion"] != null) {
+                dataGridView1.Columns["tipoOperacion"].HeaderText = "Operación";
+                dataGridView1.Columns["tipoOperacion"].DisplayIndex = 1;
+            }
+            if (dataGridView1.Columns["descripcion"] != null) {
+                dataGridView1.Columns["descripcion"].HeaderText = "Qué se restaurará";
+                dataGridView1.Columns["descripcion"].DisplayIndex = 2;
+                dataGridView1.Columns["descripcion"].AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            }
+            if (dataGridView1.Columns["fecha"] != null) {
+                dataGridView1.Columns["fecha"].HeaderText = "Fecha del cambio";
+                dataGridView1.Columns["fecha"].DisplayIndex = 3;
+            }
+            if (dataGridView1.Columns["dni"] != null) {
+                dataGridView1.Columns["dni"].HeaderText = "DNI";
+                dataGridView1.Columns["dni"].DisplayIndex = 4;
+            }
+            if (dataGridView1.Columns["nomUsu"] != null) {
+                dataGridView1.Columns["nomUsu"].HeaderText = "Usuario";
+            }
+            if (dataGridView1.Columns["nombre"] != null) {
+                dataGridView1.Columns["nombre"].HeaderText = "Nombre";
+            }
+            if (dataGridView1.Columns["apellido"] != null) {
+                dataGridView1.Columns["apellido"].HeaderText = "Apellido";
+            }
+            if (dataGridView1.Columns["email"] != null) {
+                dataGridView1.Columns["email"].HeaderText = "Email";
+            }
+            if (dataGridView1.Columns["telefono"] != null) {
+                dataGridView1.Columns["telefono"].HeaderText = "Teléfono";
+            }
         }
 
         private void btnBuscarCambios_Click(object sender, EventArgs e) {
-            StringBuilder sb = new StringBuilder();
             StringBuilder builder = new StringBuilder();
-            if (txtNomUsu.Text.Length > 0) builder.Append($@"nomUsu = '{txtNomUsu.Text}'");
-            if (txtDNI.Text.Length > 0) builder.Append($@"{(txtNomUsu.Text.Length > 0 ? " AND " : " ")} dni LIKE  '{txtDNI.Text}*' ");
-            if (txtNombre.Text.Length > 0) builder.Append($@"{(txtDNI.Text.Length > 0 ? " AND " : " ")} nombre LIKE  '{txtNombre.Text}*' ");
-            if (txtApellido.Text.Length > 0) builder.Append($@"{(txtNombre.Text.Length > 0 ? " AND " : " ")} apellido LIKE  '{txtApellido.Text}*' ");
+            if (txtNomUsu.Text.Length > 0) builder.Append($@"nomUsu = '{txtNomUsu.Text.Replace("'", "''")}'");
+            if (txtDNI.Text.Length > 0) {
+                builder.Append($@"{(builder.Length > 0 ? " AND " : "")}dni LIKE '{txtDNI.Text.Replace("'", "''")}%'");
+            }
+            if (txtNombre.Text.Length > 0) {
+                builder.Append($@"{(builder.Length > 0 ? " AND " : "")}nombre LIKE '{txtNombre.Text.Replace("'", "''")}%'");
+            }
+            if (txtApellido.Text.Length > 0) {
+                builder.Append($@"{(builder.Length > 0 ? " AND " : "")}apellido LIKE '{txtApellido.Text.Replace("'", "''")}%'");
+            }
+
+            if (builder.Length == 0) {
+                enlazarCambios();
+                return;
+            }
 
             DataRow[] rows = cambios.Select(builder.ToString());
             dataGridView1.DataSource = (rows.Length > 0) ? rows.CopyToDataTable() : null;
-            FrmControlCambios_Load(sender, e);
+            configurarColumnasGrilla();
         }
 
         private void FrmControlCambios_Load(object sender, EventArgs e) {
-            dataGridView1.DataSource = null;
-            dataGridView1.Rows.Clear();
-            dataGridView1.DataSource = cambios;
-            dataGridView1.Columns["dvh"].Visible = false;
-            dataGridView1.Columns["id"].Visible = false;
-            dataGridView1.Columns["dni"].DisplayIndex = 1;
+            enlazarCambios();
         }
 
         private void dataGridView1_CellClick(object sender, DataGridViewCellEventArgs e) {
-            if (e.ColumnIndex == dataGridView1.Columns["restaurar"].Index && DialogResult.OK == new Mensajeria().mostrarConfirmacion("Esta seguro que desea continuar", "", MessageBoxButtons.OKCancel, MessageBoxIcon.Question)) {
-                //TODO restaurar usuario
-                //userService.UpdateUser();
-                Usuario user = new Usuario();
-
-                user.nombre = (string)dataGridView1.SelectedRows[0].Cells["nombre"]?.Value;
-                user.nomUsu = (string)dataGridView1.SelectedRows[0].Cells["nomUsu"]?.Value;
-                user.email = (string)dataGridView1.SelectedRows[0].Cells["email"]?.Value;
-                user.apellido = (string)dataGridView1.SelectedRows[0].Cells["apellido"]?.Value;
-                user.telefono = (string)dataGridView1.SelectedRows[0].Cells["telefono"]?.Value;
-                user.dni = (string)dataGridView1.SelectedRows[0].Cells["dni"]?.Value;
-
-                usuarioSvc.modificaUsuario(user);
-
+            if (e.RowIndex < 0 || dataGridView1.Columns[e.ColumnIndex].Name != "restaurar") {
+                return;
             }
+
+            DataGridViewRow fila = dataGridView1.Rows[e.RowIndex];
+            string descripcion = fila.Cells["descripcion"]?.Value?.ToString() ?? "versión anterior";
+            string tipo = fila.Cells["tipoOperacion"]?.Value?.ToString() ?? "";
+
+            string confirmacion = $"¿Confirma restaurar este cambio?\n\nOperación: {tipo}\n{descripcion}";
+            if (DialogResult.OK != mensajeria.mostrarConfirmacion(confirmacion, "Restaurar usuario", MessageBoxButtons.OKCancel, MessageBoxIcon.Question)) {
+                cambios = bitacoraBLL.traerTodaBitacoraCambios();
+                return;
+            }
+
+            if (!int.TryParse(fila.Cells["id"]?.Value?.ToString(), out int idCambio)) {
+                mensajeria.mostrarMensaje("No se pudo identificar el registro de cambio.");
+                return;
+            }
+
+            string resultado = bitacoraBLL.restaurarCambioUsuario(idCambio);
+            mensajeria.mostrarMensaje(resultado);
+            recargarCambios();
         }
 
         public void actualizarIdioma() {

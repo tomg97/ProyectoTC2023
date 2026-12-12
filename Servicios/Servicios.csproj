@@ -65,6 +65,8 @@
     <Compile Include="Interfaces\IDVEntidades.cs" />
     <Compile Include="Interfaces\IDVManejadores.cs" />
     <Compile Include="Interfaces\IObserver.cs" />
+    <Compile Include="Metodos\AyudaManual.cs" />
+    <Compile Include="Metodos\FiltroAyudaF1.cs" />
     <Compile Include="Metodos\BackupRestore.cs" />
     <Compile Include="Metodos\Encriptador.cs" />
     <Compile Include="Metodos\Guuido.cs" />

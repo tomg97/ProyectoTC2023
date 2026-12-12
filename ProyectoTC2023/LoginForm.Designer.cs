@@ -31,7 +31,6 @@
             this.txtUsu = new System.Windows.Forms.TextBox();
             this.btnLogin = new System.Windows.Forms.Button();
             this.btnSinSesion = new System.Windows.Forms.Button();
-            this.btnAplicarIdioma = new System.Windows.Forms.Button();
             this.SuspendLayout();
             // 
             // cbIdioma
@@ -42,7 +41,7 @@
             "Español",
             "Inglés"});
             this.cbIdioma.Location = new System.Drawing.Point(400, 40);
-            this.cbIdioma.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.cbIdioma.Margin = new System.Windows.Forms.Padding(4);
             this.cbIdioma.Name = "cbIdioma";
             this.cbIdioma.Size = new System.Drawing.Size(191, 33);
             this.cbIdioma.TabIndex = 4;
@@ -85,7 +84,7 @@
             // 
             this.txtPass.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtPass.Location = new System.Drawing.Point(13, 112);
-            this.txtPass.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.txtPass.Margin = new System.Windows.Forms.Padding(4);
             this.txtPass.Name = "txtPass";
             this.txtPass.PasswordChar = '*';
             this.txtPass.Size = new System.Drawing.Size(225, 30);
@@ -96,7 +95,7 @@
             // 
             this.txtUsu.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtUsu.Location = new System.Drawing.Point(13, 40);
-            this.txtUsu.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.txtUsu.Margin = new System.Windows.Forms.Padding(4);
             this.txtUsu.Name = "txtUsu";
             this.txtUsu.Size = new System.Drawing.Size(225, 30);
             this.txtUsu.TabIndex = 1;
@@ -105,7 +104,7 @@
             // 
             this.btnLogin.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnLogin.Location = new System.Drawing.Point(243, 40);
-            this.btnLogin.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnLogin.Margin = new System.Windows.Forms.Padding(4);
             this.btnLogin.Name = "btnLogin";
             this.btnLogin.Size = new System.Drawing.Size(149, 102);
             this.btnLogin.TabIndex = 3;
@@ -116,33 +115,20 @@
             // btnSinSesion
             // 
             this.btnSinSesion.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnSinSesion.Location = new System.Drawing.Point(13, 161);
-            this.btnSinSesion.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnSinSesion.Location = new System.Drawing.Point(400, 83);
+            this.btnSinSesion.Margin = new System.Windows.Forms.Padding(4);
             this.btnSinSesion.Name = "btnSinSesion";
-            this.btnSinSesion.Size = new System.Drawing.Size(225, 59);
+            this.btnSinSesion.Size = new System.Drawing.Size(191, 59);
             this.btnSinSesion.TabIndex = 6;
             this.btnSinSesion.Text = "Continuar sin sesión";
             this.btnSinSesion.UseVisualStyleBackColor = true;
             this.btnSinSesion.Click += new System.EventHandler(this.btnSinSesion_Click);
             // 
-            // btnAplicarIdioma
-            // 
-            this.btnAplicarIdioma.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnAplicarIdioma.Location = new System.Drawing.Point(400, 83);
-            this.btnAplicarIdioma.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
-            this.btnAplicarIdioma.Name = "btnAplicarIdioma";
-            this.btnAplicarIdioma.Size = new System.Drawing.Size(191, 59);
-            this.btnAplicarIdioma.TabIndex = 5;
-            this.btnAplicarIdioma.Text = "Aplicar";
-            this.btnAplicarIdioma.UseVisualStyleBackColor = true;
-            this.btnAplicarIdioma.Click += new System.EventHandler(this.btnAplicarIdioma_Click);
-            // 
             // LoginForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(600, 232);
-            this.Controls.Add(this.btnAplicarIdioma);
+            this.ClientSize = new System.Drawing.Size(600, 155);
             this.Controls.Add(this.btnSinSesion);
             this.Controls.Add(this.cbIdioma);
             this.Controls.Add(this.lblLang);
@@ -151,7 +137,7 @@
             this.Controls.Add(this.txtPass);
             this.Controls.Add(this.txtUsu);
             this.Controls.Add(this.btnLogin);
-            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.Margin = new System.Windows.Forms.Padding(4);
             this.Name = "LoginForm";
             this.Text = " ";
             this.Load += new System.EventHandler(this.LoginForm_Load);
@@ -170,6 +156,5 @@
         private System.Windows.Forms.TextBox txtUsu;
         private System.Windows.Forms.Button btnLogin;
         private System.Windows.Forms.Button btnSinSesion;
-        private System.Windows.Forms.Button btnAplicarIdioma;
     }
 }

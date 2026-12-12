@@ -2,10 +2,9 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
-using System.Diagnostics;
 using System.Drawing;
-using System.IO;
 using System.Linq;
+using System.Resources;
 using System.Text;
 using System.Threading.Tasks;
 using BLL.Metodos;
@@ -43,35 +42,45 @@ namespace ProyectoTC2023 {
                 bitacoraToolStripMenuItem.Visible = SingletonSesion.getInstance.tienePermiso(TipoPermiso.admin_bitacora);
                 tsmiControlCambios.Visible = SingletonSesion.getInstance.tienePermiso(TipoPermiso.admin_bitacora);
                 idiomasToolStripMenuItem.Visible = SingletonSesion.getInstance.tienePermiso(TipoPermiso.admin_idiomas);
-                perfilesToolStripMenuItem.Visible = SingletonSesion.getInstance.tienePermiso(TipoPermiso.admin_perfiles);
                 backupToolStripMenuItem.Visible = SingletonSesion.getInstance.tienePermiso(TipoPermiso.admin_backup);
-                tsmiSolicitudCotizacion.Visible = SingletonSesion.getInstance.tienePermiso(TipoPermiso.compras_solicitar);
-                tsmiPagarOrdenCompra.Visible = SingletonSesion.getInstance.tienePermiso(TipoPermiso.compras_pagar);
-                tsmiRegistroProveedor.Visible = false;
-                tsmiOrdenCompra.Visible = SingletonSesion.getInstance.tienePermiso(TipoPermiso.compras_cotizar);
-                productosToolStripMenuItem.Visible = SingletonSesion.getInstance.tienePermiso(TipoPermiso.maestros_productos);
-                proveedoresToolStripMenuItem.Visible = SingletonSesion.getInstance.tienePermiso(TipoPermiso.maestros_proveedores);
-                clientesToolStripMenuItem.Visible = SingletonSesion.getInstance.tienePermiso(TipoPermiso.maestros_clientes);
+                comprasToolStripMenuItem.Visible = validarCompras();
                 reportesToolStripMenuItem.Visible = SingletonSesion.getInstance.tienePermiso(TipoPermiso.reportes);
                 usuarioToolStripMenuItem.Visible = SingletonSesion.getInstance.tienePermiso(TipoPermiso.usuario);
                 tmiFacturar.Visible = SingletonSesion.getInstance.tienePermiso(TipoPermiso.ventas_facturar);
                 tmiSeleccionYCarrito.Visible = SingletonSesion.getInstance.tienePermiso(TipoPermiso.ventas_select);
                 tmiDespachar.Visible = SingletonSesion.getInstance.tienePermiso(TipoPermiso.ventas_despachar);
-                tsmiRecepcionProductos.Visible = SingletonSesion.getInstance.tienePermiso(TipoPermiso.compras_almacenista);
+
                 maestrosToolStripMenuItem.Visible = validarMaestros();
                 adminToolStripMenuItem.Visible = validarAdmin();
                 ventasToolStripMenuItem.Visible = validarVentas();
             }
         }
+
+        private bool validarCompras() {
+            bool puedeSolicitar = SingletonSesion.getInstance.tienePermiso(TipoPermiso.compras_solicitar);
+            bool puedePagar = SingletonSesion.getInstance.tienePermiso(TipoPermiso.compras_pagar);
+            bool puedeCotizar = SingletonSesion.getInstance.tienePermiso(TipoPermiso.compras_cotizar);
+            bool puedeRegistrarProveedor = SingletonSesion.getInstance.tienePermiso(TipoPermiso.compras_registroProveedor);
+            bool puedeRecibirProductos = SingletonSesion.getInstance.tienePermiso(TipoPermiso.compras_almacenista);
+
+            tsmiSolicitudCotizacion.Visible = puedeSolicitar;
+            tsmiPagarOrdenCompra.Visible = puedePagar;
+            tsmiOrdenCompra.Visible = puedeCotizar;
+            tsmiRegistroProveedor.Visible = puedeRegistrarProveedor;
+            tsmiRecepcionProductos.Visible = puedeRecibirProductos;
+
+            return puedeSolicitar || puedePagar || puedeCotizar || puedeRegistrarProveedor || puedeRecibirProductos;
+        }
+
         void invocarForm(Form form) {
             form.MdiParent = this;
             form.Show();
         }
         bool validarMaestros() {
-            return SingletonSesion.getInstance.tienePermiso(TipoPermiso.maestros_productos) || SingletonSesion.getInstance.tienePermiso(TipoPermiso.maestros_clientes) || SingletonSesion.getInstance.tienePermiso(TipoPermiso.maestros_proveedores);
+            return SingletonSesion.getInstance.tienePermiso(TipoPermiso.maestros_productos) || SingletonSesion.getInstance.tienePermiso(TipoPermiso.maestros_clientes) || SingletonSesion.getInstance.tienePermiso(TipoPermiso.maestros_usuarios);
         }
         bool validarAdmin() {
-            return SingletonSesion.getInstance.tienePermiso(TipoPermiso.admin_usuarios) || SingletonSesion.getInstance.tienePermiso(TipoPermiso.admin_perfiles) || SingletonSesion.getInstance.tienePermiso(TipoPermiso.admin_idiomas) || SingletonSesion.getInstance.tienePermiso(TipoPermiso.admin_backup) || SingletonSesion.getInstance.tienePermiso(TipoPermiso.admin_bitacora);
+            return SingletonSesion.getInstance.tienePermiso(TipoPermiso.admin_usuarios) || SingletonSesion.getInstance.tienePermiso(TipoPermiso.admin_idiomas) || SingletonSesion.getInstance.tienePermiso(TipoPermiso.admin_backup) || SingletonSesion.getInstance.tienePermiso(TipoPermiso.admin_bitacora) || SingletonSesion.getInstance.tienePermiso(TipoPermiso.admin_perfiles);
         }
         bool validarVentas() {
             return SingletonSesion.getInstance.tienePermiso(TipoPermiso.ventas_select) || SingletonSesion.getInstance.tienePermiso(TipoPermiso.ventas_facturar) || SingletonSesion.getInstance.tienePermiso(TipoPermiso.ventas_despachar);
@@ -132,6 +141,8 @@ namespace ProyectoTC2023 {
             foreach (Control control in this.Controls) {
                 traductor.ActualizarIdioma(control);
             }
+            var resourceManager = new ResourceManager("ProyectoTC2023.FormMain", typeof(FormMain).Assembly);
+            this.Text = resourceManager.GetString("FormMain");
         }
 
         private void bitacoraToolStripMenuItem_Click(object sender, EventArgs e) {
@@ -197,12 +208,20 @@ namespace ProyectoTC2023 {
 
         private void tsmiLogout_Click(object sender, EventArgs e) {
             if (SingletonSesion.getInstance.estaLogged) {
-                SingletonSesion.getInstance.logOut();
-                mensajeria.mostrarMensaje("Logout exitoso");
-                LoginForm loginForm = new LoginForm();
-                loginForm.Show();
-                this.Close();
+                finalizarSesionYMostrarLogin("Logout exitoso");
             }
+        }
+
+        public void finalizarSesionYMostrarLogin(string mensaje) {
+            if (SingletonSesion.getInstance.estaLogged) {
+                SingletonSesion.getInstance.logOut();
+            }
+            if (!string.IsNullOrEmpty(mensaje)) {
+                mensajeria.mostrarMensaje(mensaje);
+            }
+            LoginForm loginForm = new LoginForm();
+            loginForm.Show();
+            this.Close();
         }
 
         private void tsmiControlCambios_Click(object sender, EventArgs e) {
@@ -211,23 +230,7 @@ namespace ProyectoTC2023 {
         }
 
         private void ayudaToolStripMenuItem_Click(object sender, EventArgs e) {
-            string rutaManual = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Manual_de_ayuda_ComercializAR.pdf");
-
-            if (!File.Exists(rutaManual)) {
-                mensajeria.mostrarMensaje("No se encontró el manual de ayuda: " + rutaManual);
-                return;
-            }
-
-            try {
-                ProcessStartInfo startInfo = new ProcessStartInfo {
-                    FileName = "explorer.exe",
-                    Arguments = "\"" + rutaManual + "\"",
-                    UseShellExecute = false
-                };
-                Process.Start(startInfo);
-            } catch (Exception ex) {
-                mensajeria.mostrarMensaje("No se pudo abrir el manual de ayuda: " + ex.Message);
-            }
+            AyudaManual.AbrirManualCompleto();
         }
     }
 }

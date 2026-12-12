@@ -5,6 +5,7 @@ using System.ComponentModel;
 using System.Data;
 using System.Drawing;
 using System.Linq;
+using System.Resources;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -45,14 +46,17 @@ namespace ProyectoTC2023 {
                 string filePath = backupRestore.Restore(openFileDialog.FileName);
                 string resultado = manejaBR.realizarRestore(filePath);
                 if (resultado == "Restore exitoso.") {
-                    mensajeria.mostrarMensaje(resultado + " Importado de la ubicación " + filePath);
+                    string mensaje = resultado + " Importado de la ubicación " + filePath
+                        + " Debe iniciar sesión nuevamente.";
+                    if (MdiParent is FormMain formMain) {
+                        formMain.finalizarSesionYMostrarLogin(mensaje);
+                    } else {
+                        SingletonSesion.getInstance.logOut();
+                        mensajeria.mostrarMensaje(mensaje);
+                        new LoginForm().Show();
+                    }
                 } else {
                     mensajeria.mostrarMensaje(resultado);
-                }
-
-                foreach (Form form in Application.OpenForms.Cast<Form>().ToList()) {
-                    if (form is FormMain || form is LoginForm) { }
-                        else form.Close();
                 }
             }
         }
@@ -68,6 +72,8 @@ namespace ProyectoTC2023 {
             foreach (Control control in this.Controls) {
                 traductor.ActualizarIdioma(control);
             }
+            var resourceManager = new ResourceManager("ProyectoTC2023.FrmBR", typeof(FrmBR).Assembly);
+            this.Text = resourceManager.GetString("FrmBR");
         }
     }
 }

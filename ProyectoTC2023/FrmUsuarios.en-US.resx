@@ -133,7 +133,7 @@
     <value>Save changes</value>
   </data>
   <data name="FrmUsuarios" xml:space="preserve">
-    <value>Users module</value>
+    <value>My account</value>
   </data>
   <data name="gbCambiarClave" xml:space="preserve">
     <value>Change password</value>

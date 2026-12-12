@@ -124,7 +124,7 @@
     <value>Checkout</value>
   </data>
   <data name="FrmClientes" xml:space="preserve">
-    <value>Clients module</value>
+    <value>Customers</value>
   </data>
   <data name="gbDatosPago" xml:space="preserve">
     <value>Input payment details</value>

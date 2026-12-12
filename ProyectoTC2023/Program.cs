@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using Servicios.Metodos;
 
 namespace ProyectoTC2023 {
     internal static class Program {
@@ -13,6 +14,7 @@ namespace ProyectoTC2023 {
         static void Main() {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
+            Application.AddMessageFilter(new FiltroAyudaF1());
             Application.Run(new LoginForm());
         }
     }

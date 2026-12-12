@@ -21,6 +21,7 @@ namespace ProyectoTC2023 {
         public LoginForm() {
             InitializeComponent();
             LenguajeActual.Attach(this);
+            btnSinSesion.Visible = false;
         }
         Mensajeria mensajeria = new Mensajeria();
 
@@ -99,9 +100,16 @@ namespace ProyectoTC2023 {
 
             if (Enum.IsDefined(typeof(Idiomas), selectedIndex)) {
                 miIdioma = (Idiomas)selectedIndex;
-                // Aquí puedes realizar alguna acción con el idioma seleccionado.
-                // Por ejemplo, imprimir el idioma seleccionado:
-                mensajeria.mostrarMensaje("Idioma seleccionado: " + miIdioma);
+                switch (miIdioma) {
+                    case Idiomas.Español:
+                        LenguajeActual.lenguajeActual = "es-AR";
+                        break;
+                    case Idiomas.Ingles:
+                        LenguajeActual.lenguajeActual = "en-US";
+                        break;
+                    default:
+                        break;
+                }
             }
         }
 

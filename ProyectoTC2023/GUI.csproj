@@ -99,12 +99,6 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="AdminPerfiles.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="AdminPerfiles.Designer.cs">
-      <DependentUpon>AdminPerfiles.cs</DependentUpon>
-    </Compile>
     <Compile Include="AdminUsuarios.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -241,13 +235,25 @@
     <EmbeddedResource Include="AdminUsuarios.en-US.resx">
       <DependentUpon>AdminUsuarios.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="AdminUsuarios.es-AR.resx">
+      <DependentUpon>AdminUsuarios.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="AdminUsuarios.resx">
       <DependentUpon>AdminUsuarios.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormDV.es-AR.resx">
+      <DependentUpon>FormDV.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormDV.en-US.resx">
+      <DependentUpon>FormDV.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FormDV.resx">
       <DependentUpon>FormDV.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FormMain.en-US.resx">
+      <DependentUpon>FormMain.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormMain.es-AR.resx">
       <DependentUpon>FormMain.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FormMain.resx">
@@ -256,10 +262,16 @@
     <EmbeddedResource Include="FrmBitacoraEventos.en-US.resx">
       <DependentUpon>FrmBitacoraEventos.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="FrmBitacoraEventos.es-AR.resx">
+      <DependentUpon>FrmBitacoraEventos.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="FrmBitacoraEventos.resx">
       <DependentUpon>FrmBitacoraEventos.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FrmBR.en-US.resx">
+      <DependentUpon>FrmBR.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmBR.es-AR.resx">
       <DependentUpon>FrmBR.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FrmBR.resx">
@@ -268,19 +280,43 @@
     <EmbeddedResource Include="FrmClientes.en-US.resx">
       <DependentUpon>FrmClientes.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="FrmClientes.es-AR.resx">
+      <DependentUpon>FrmClientes.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="FrmClientes.resx">
       <DependentUpon>FrmClientes.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmControlCambios.es-AR.resx">
+      <DependentUpon>FrmControlCambios.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmControlCambios.en-US.resx">
+      <DependentUpon>FrmControlCambios.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FrmControlCambios.resx">
       <DependentUpon>FrmControlCambios.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="FrmCotizacion.es-AR.resx">
+      <DependentUpon>FrmCotizacion.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmCotizacion.en-US.resx">
+      <DependentUpon>FrmCotizacion.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="FrmCotizacion.resx">
       <DependentUpon>FrmCotizacion.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmDespacho.es-AR.resx">
+      <DependentUpon>FrmDespacho.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmDespacho.en-US.resx">
+      <DependentUpon>FrmDespacho.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FrmDespacho.resx">
       <DependentUpon>FrmDespacho.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FrmFacturas.en-US.resx">
+      <DependentUpon>FrmFacturas.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmFacturas.es-AR.resx">
       <DependentUpon>FrmFacturas.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FrmFacturas.resx">
@@ -289,11 +325,26 @@
     <EmbeddedResource Include="FrmMaestro.en-US.resx">
       <DependentUpon>FrmMaestro.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="FrmMaestro.es-AR.resx">
+      <DependentUpon>FrmMaestro.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="FrmMaestro.resx">
       <DependentUpon>FrmMaestro.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="FrmOrdenCompra.es-AR.resx">
+      <DependentUpon>FrmOrdenCompra.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmOrdenCompra.en-US.resx">
+      <DependentUpon>FrmOrdenCompra.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="FrmOrdenCompra.resx">
       <DependentUpon>FrmOrdenCompra.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmPagoProveedor.es-AR.resx">
+      <DependentUpon>FrmPagoProveedor.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmPagoProveedor.en-US.resx">
+      <DependentUpon>FrmPagoProveedor.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FrmPagoProveedor.resx">
       <DependentUpon>FrmPagoProveedor.cs</DependentUpon>
@@ -302,19 +353,43 @@
     <EmbeddedResource Include="FrmPerfiles.en-US.resx">
       <DependentUpon>FrmPerfiles.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="FrmPerfiles.es-AR.resx">
+      <DependentUpon>FrmPerfiles.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="FrmPerfiles.resx">
       <DependentUpon>FrmPerfiles.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmRecepcion.es-AR.resx">
+      <DependentUpon>FrmRecepcion.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmRecepcion.en-US.resx">
+      <DependentUpon>FrmRecepcion.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FrmRecepcion.resx">
       <DependentUpon>FrmRecepcion.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="FrmRegistroProveedor.es-AR.resx">
+      <DependentUpon>FrmRegistroProveedor.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmRegistroProveedor.en-US.resx">
+      <DependentUpon>FrmRegistroProveedor.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="FrmRegistroProveedor.resx">
       <DependentUpon>FrmRegistroProveedor.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmReportes.es-AR.resx">
+      <DependentUpon>FrmReportes.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmReportes.en-US.resx">
+      <DependentUpon>FrmReportes.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FrmReportes.resx">
       <DependentUpon>FrmReportes.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FrmUsuarios.en-US.resx">
+      <DependentUpon>FrmUsuarios.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmUsuarios.es-AR.resx">
       <DependentUpon>FrmUsuarios.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FrmUsuarios.resx">
@@ -323,10 +398,16 @@
     <EmbeddedResource Include="FrmVentas.en-US.resx">
       <DependentUpon>FrmVentas.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="FrmVentas.es-AR.resx">
+      <DependentUpon>FrmVentas.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="FrmVentas.resx">
       <DependentUpon>FrmVentas.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="LoginForm.en-US.resx">
+      <DependentUpon>LoginForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="LoginForm.es-AR.resx">
       <DependentUpon>LoginForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="LoginForm.resx">
@@ -406,7 +487,7 @@
     <Content Include="icon.ico" />
     <Content Include="..\Manual_de_ayuda_ComercializAR.pdf">
       <Link>Manual_de_ayuda_ComercializAR.pdf</Link>
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Icon\icon.ico">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>

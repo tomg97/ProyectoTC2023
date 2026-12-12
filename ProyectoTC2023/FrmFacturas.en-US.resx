@@ -121,7 +121,7 @@
     <value>Create invoice</value>
   </data>
   <data name="FrmFacturas" xml:space="preserve">
-    <value>Invoices module</value>
+    <value>Invoicing</value>
   </data>
   <data name="gbVentasNoF" xml:space="preserve">
     <value>Sales with no invoice</value>

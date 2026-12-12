@@ -13,7 +13,7 @@ namespace CUL.Entidades {
         admin_bitacora,
         maestros_productos,
         maestros_clientes,
-        maestros_proveedores,
+        maestros_usuarios,
         usuario,
         ventas_select,
         ventas_facturar,

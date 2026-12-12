@@ -24,4 +24,5 @@
   <data name="gbVisualizador" xml:space="preserve"><value>Invoices Viewer</value></data>
   <data name="gbSeleccionFactura" xml:space="preserve"><value>Invoices Selector</value></data>
   <data name="btnSelect" xml:space="preserve"><value>Select</value></data>
+  <data name="FrmDespacho" xml:space="preserve"><value>Dispatch</value></data>
 </root>
