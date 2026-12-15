@@ -34,8 +34,7 @@ namespace DAL.Metodos {
                 using (SqlConnection connection = new SqlConnection(_connectionString)) {
                     SqlCommand cmd = new SqlCommand("guardarSolicitudCotizacion", connection);
                     cmd.CommandType = CommandType.StoredProcedure;
-                    SqlParameter fechaParameter = cmd.Parameters.Add("@Fecha", SqlDbType.DateTime2);
-                    fechaParameter.Scale = 7;
+                    SqlParameter fechaParameter = cmd.Parameters.Add("@Fecha", SqlDbType.DateTime);
                     fechaParameter.Value = solicitud.fecha;
                     cmd.Parameters.AddWithValue("@IdProveedor", solicitud.proveedor.CUIT); // Asumiendo que Proveedor tiene propiedad CUIT
                     cmd.Parameters.AddWithValue("@Productos", JsonConvert.SerializeObject(solicitud.productos)); // Serializa si es necesario

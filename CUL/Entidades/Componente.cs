@@ -21,9 +21,9 @@ namespace CUL.Entidades {
             set { _id = value; }
         }
         public abstract List<Componente> hijos { get; }
-        private TipoPermiso _tipoPermiso;
+        private TipoPermiso? _tipoPermiso;
 
-        public TipoPermiso tipoPermiso {
+        public TipoPermiso? tipoPermiso {
             get { return _tipoPermiso; }
             set { _tipoPermiso = value; }
         }

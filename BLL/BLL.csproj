@@ -50,7 +50,6 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Metodos\BitacoraBLL.cs" />
-    <Compile Include="Metodos\Guiido.cs" />
     <Compile Include="Metodos\ManejaBR.cs" />
     <Compile Include="Metodos\ManejaCliente.cs" />
     <Compile Include="Metodos\ManejaDV.cs" />

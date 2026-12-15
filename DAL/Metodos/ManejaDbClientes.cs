@@ -17,7 +17,7 @@ namespace DAL.Metodos {
             try {
                 using (SqlConnection connection = new SqlConnection(_connectionString)) {
 
-                    SqlCommand command = storedProcedureHelper.rellenarYDevolverSPUpsert(cliente, connection, "CrearCliente");
+                    SqlCommand command = new SqlCommand("CrearCliente", connection);
                     command.CommandType = CommandType.StoredProcedure;
                     command.Parameters.AddWithValue("@id", cliente.id);
                     command.Parameters.AddWithValue("@nombre", cliente.nombre);

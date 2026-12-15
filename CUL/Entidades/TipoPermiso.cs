@@ -24,6 +24,12 @@ namespace CUL.Entidades {
         compras_almacenista,
         compras_registroProveedor,
         reportes,
-        compras
+        compras,
+        cajero,
+        vendedor,
+        despachador,
+        ecompras,
+        almacenista,
+        supervisor
     }
 }

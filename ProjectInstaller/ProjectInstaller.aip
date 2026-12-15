@@ -15,7 +15,8 @@
     <ROW Property="ProductLanguage" Value="1033"/>
     <ROW Property="ProductName" Value="ComercializAR"/>
     <ROW Property="ProductVersion" Value="1.0.0" Options="32"/>
-    <ROW Property="SecureCustomProperties" Value="OLDPRODUCTS;AI_NEWERPRODUCTFOUND"/>
+    <ROW Property="SQLSERVERINSTANCE" Value="AUTO"/>
+    <ROW Property="SecureCustomProperties" Value="OLDPRODUCTS;AI_NEWERPRODUCTFOUND;SQLSERVERINSTANCE"/>
     <ROW Property="UpgradeCode" Value="{E4CF8345-F8D0-419E-BEEB-5430A9AC4599}"/>
     <ROW Property="WindowsType9X" MultiBuildValue="DefaultBuild:Windows 9x/ME#MsiBuild:Windows 9x/ME" ValueLocId="-"/>
     <ROW Property="WindowsType9XDisplay" MultiBuildValue="DefaultBuild:Windows 9x/ME#MsiBuild:Windows 9x/ME" ValueLocId="-"/>
@@ -104,8 +105,6 @@
     <ROW File="Microsoft.SqlServer.Types.dll" Component_="GUI_SymbolsOutput" FileName="MICROS~8.DLL|Microsoft.SqlServer.Types.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\packages\Microsoft.SqlServer.Types.14.0.314.76\lib\net40\Microsoft.SqlServer.Types.dll" SelfReg="false"/>
     <ROW File="Newtonsoft.Json.dll_3" Component_="GUI_SymbolsOutput" FileName="NEWTON~1.DLL|Newtonsoft.Json.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\packages\Newtonsoft.Json.13.0.3\lib\net45\Newtonsoft.Json.dll" SelfReg="false"/>
     <ROW File="Servicios.exe_3" Component_="GUI_SymbolsOutput" FileName="SERVIC~1.EXE|Servicios.exe" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Servicios\bin\Release\Servicios.exe" SelfReg="false" DigSign="true"/>
-    <ROW File="EnvDTE.dll" Component_="GUI_SymbolsOutput" FileName="EnvDTE.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\..\..\..\..\..\..\..\..\..\..\Program Files (x86)\Common Files\Microsoft Shared\MSEnv\PublicAssemblies\EnvDTE.dll" SelfReg="false"/>
-    <ROW File="stdole.dll" Component_="GUI_SymbolsOutput" FileName="stdole.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\..\..\..\..\..\..\..\..\..\..\Program Files (x86)\Microsoft.NET\Primary Interop Assemblies\stdole.dll" SelfReg="false"/>
     <ROW File="Manual_de_ayuda_ComercializAR.pdf" Component_="GUI_ContentOutput" FileName="MANUAL~1.PDF|Manual_de_ayuda_ComercializAR.pdf" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\ProyectoTC2023\bin\Release\Manual_de_ayuda_ComercializAR.pdf" SelfReg="false"/>
     <ROW File="icon.ico" Component_="GUI_ContentOutput_Icon" FileName="icon.ico" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\ProyectoTC2023\bin\Release\Icon\icon.ico" SelfReg="false"/>
     <ROW File="msvcr120.dll" Component_="GUI_ContentOutput_SqlServerTypes_x64" FileName="msvcr120.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\ProyectoTC2023\bin\Release\SqlServerTypes\x64\msvcr120.dll" SelfReg="false"/>
@@ -122,7 +121,7 @@
     <ROW File="Servicios.pdb_4" Component_="Servicios_SymbolsOutput" FileName="SERVIC~1.PDB|Servicios.pdb" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Servicios\bin\Release\Servicios.pdb" SelfReg="false"/>
     <ROW File="Servicios.resources.dll" Component_="Servicios_LocalizedResourcesOutput" FileName="SERVIC~1.DLL|Servicios.resources.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Servicios\bin\Release\en-US\Servicios.resources.dll" SelfReg="false"/>
     <ROW File="InstallDatabase.ps1" Component_="DatabaseSetup" FileName="INSTAL~1.PS1|InstallDatabase.ps1" Version="65535.65535.65535.65535" Attributes="0" SourcePath="InstallDatabase.ps1" SelfReg="false"/>
-    <ROW File="ComercializAR.sql" Component_="GUI_ContentOutput" FileName="COMERC~1.SQL|ComercializAR.sql" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\..\..\..\..\..\..\..\..\Documents\db backup 23112026.sql" SelfReg="false"/>
+    <ROW File="ComercializAR.sql" Component_="GUI_ContentOutput" FileName="COMERC~1.SQL|ComercializAR.sql" Version="65535.65535.65535.65535" Attributes="0" SourcePath="ComercializAR.sql" SelfReg="false"/>
   </COMPONENT>
   <COMPONENT cid="caphyon.advinst.msicomp.BuildComponent">
     <ROW BuildKey="DefaultBuild" BuildName="DefaultBuild" BuildOrder="1" BuildType="0" PackageFolder="[|AI_AIP_FOLDER][|AI_AIP_FILENAME]-SetupFiles" PackageFileName="[|AI_AIP_FILENAME]" Languages="en" InstallationType="4" UseLargeSchema="true"/>
@@ -145,6 +144,7 @@
     <ROW Fragment="Validation.aip" Path="&lt;AI_FRAGS&gt;Validation.aip"/>
     <ROW Fragment="VerifyRemoveDlg.aip" Path="&lt;AI_THEMES&gt;classic\fragments\VerifyRemoveDlg.aip"/>
     <ROW Fragment="VerifyRepairDlg.aip" Path="&lt;AI_THEMES&gt;classic\fragments\VerifyRepairDlg.aip"/>
+    <ROW Fragment="SqlServerInstanceDlg.aip" Path="SqlServerInstanceDlg.aip"/>
     <ROW Fragment="WelcomeDlg.aip" Path="&lt;AI_THEMES&gt;classic\fragments\WelcomeDlg.aip"/>
   </COMPONENT>
   <COMPONENT cid="caphyon.advinst.msicomp.MsiBinaryComponent">
@@ -154,13 +154,15 @@
   </COMPONENT>
   <COMPONENT cid="caphyon.advinst.msicomp.MsiControlEventComponent">
     <ROW Dialog_="WelcomeDlg" Control_="Next" Event="NewDialog" Argument="FolderDlg" Condition="AI_INSTALL" Ordering="1"/>
-    <ROW Dialog_="FolderDlg" Control_="Next" Event="NewDialog" Argument="VerifyReadyDlg" Condition="AI_INSTALL" Ordering="201"/>
+    <ROW Dialog_="FolderDlg" Control_="Next" Event="NewDialog" Argument="SqlServerInstanceDlg" Condition="AI_INSTALL" Ordering="201"/>
+    <ROW Dialog_="SqlServerInstanceDlg" Control_="Next" Event="NewDialog" Argument="VerifyReadyDlg" Condition="AI_INSTALL" Ordering="1"/>
+    <ROW Dialog_="SqlServerInstanceDlg" Control_="Back" Event="NewDialog" Argument="FolderDlg" Condition="AI_INSTALL" Ordering="1"/>
     <ROW Dialog_="FolderDlg" Control_="Back" Event="NewDialog" Argument="WelcomeDlg" Condition="AI_INSTALL" Ordering="1"/>
     <ROW Dialog_="MaintenanceWelcomeDlg" Control_="Next" Event="NewDialog" Argument="MaintenanceTypeDlg" Condition="AI_MAINT" Ordering="99"/>
     <ROW Dialog_="VerifyReadyDlg" Control_="Install" Event="EndDialog" Argument="Return" Condition="AI_MAINT" Ordering="198"/>
     <ROW Dialog_="VerifyReadyDlg" Control_="Back" Event="NewDialog" Argument="CustomizeDlg" Condition="AI_MAINT" Ordering="202"/>
     <ROW Dialog_="VerifyReadyDlg" Control_="Install" Event="EndDialog" Argument="Return" Condition="AI_INSTALL" Ordering="197"/>
-    <ROW Dialog_="VerifyReadyDlg" Control_="Back" Event="NewDialog" Argument="FolderDlg" Condition="AI_INSTALL" Ordering="201"/>
+    <ROW Dialog_="VerifyReadyDlg" Control_="Back" Event="NewDialog" Argument="SqlServerInstanceDlg" Condition="AI_INSTALL" Ordering="201"/>
     <ROW Dialog_="CustomizeDlg" Control_="Next" Event="NewDialog" Argument="VerifyReadyDlg" Condition="AI_MAINT" Ordering="101"/>
     <ROW Dialog_="CustomizeDlg" Control_="Back" Event="NewDialog" Argument="MaintenanceTypeDlg" Condition="AI_MAINT" Ordering="1"/>
     <ROW Dialog_="MaintenanceTypeDlg" Control_="ChangeButton" Event="NewDialog" Argument="CustomizeDlg" Condition="AI_MAINT" Ordering="501"/>
@@ -181,7 +183,7 @@
     <ROW Directory_="SHORTCUTDIR" Component_="SHORTCUTDIR" ManualDelete="false"/>
   </COMPONENT>
   <COMPONENT cid="caphyon.advinst.msicomp.MsiCustActComponent">
-    <ROW Action="AI_DATA_SETTER_PowerShellScriptFile" Type="51" Source="PowerShellScriptFile" Target="AEYAbABhAGcAcwACADcAAQBQAGEAcgBhAG0AcwACAC0AUwBxAGwAUwBlAHIAdgBlAHIAIAAiAC4AIgAgAC0ARABhAHQAYQBiAGEAcwBlACAAIgBDAG8AbQBlAHIAYwBpAGEAbABpAHoAQQBSACIAIAAtAFMAcQBsAFMAYwByAGkAcAB0ACAAIgBbAEcAVQBJAF8ARABpAHIAXQBDAG8AbQBlAHIAYwBpAGEAbABpAHoAQQBSAC4AcwBxAGwAIgAgAC0ARQB4AGUAQwBvAG4AZgBpAGcAIAAiAFsARwBVAEkAXwBEAGkAcgBdAFAAcgBvAHkAZQBjAHQAbwBUAEMAMgAwADIAMwAuAGUAeABlAC4AYwBvAG4AZgBpAGcAIgABAFMAYwByAGkAcAB0AFMAcgBjAEIAaQBuAGEAcgB5AFIAbwB3AEkAZAACAEkAbgBzAHQAYQBsAGwARABhAHQAYQBiAGEAcwBlAC4AcABzADE="/>
+    <ROW Action="AI_DATA_SETTER_PowerShellScriptFile" Type="51" Source="PowerShellScriptFile" Target="AEYAbABhAGcAcwACADcAAQBQAGEAcgBhAG0AcwACAC0AUwBxAGwAUwBlAHIAdgBlAHIAIAAiAFsAUwBRAEwAUwBFAFIAVgBFAFIASQBOAFMAVABBAE4AQwBFAF0AIgAgAC0ARABhAHQAYQBiAGEAcwBlACAAIgBDAG8AbQBlAHIAYwBpAGEAbABpAHoAQQBSACIAIAAtAFMAcQBsAFMAYwByAGkAcAB0ACAAIgBbAEcAVQBJAF8ARABpAHIAXQBDAG8AbQBlAHIAYwBpAGEAbABpAHoAQQBSAC4AcwBxAGwAIgAgAC0ARQB4AGUAQwBvAG4AZgBpAGcAIAAiAFsARwBVAEkAXwBEAGkAcgBdAFAAcgBvAHkAZQBjAHQAbwBUAEMAMgAwADIAMwAuAGUAeABlAC4AYwBvAG4AZgBpAGcAIgABAFMAYwByAGkAcAB0AFMAcgBjAEIAaQBuAGEAcgB5AFIAbwB3AEkAZAACAEkAbgBzAHQAYQBsAGwARABhAHQAYQBiAGEAcwBlAC4AcABzADE="/>
     <ROW Action="AI_DOWNGRADE" Type="19" Target="4010"/>
     <ROW Action="AI_DpiContentScale" Type="1" Source="aicustact.dll" Target="DpiContentScale"/>
     <ROW Action="AI_EnableDebugLog" Type="321" Source="aicustact.dll" Target="EnableDebugLog"/>
@@ -192,7 +194,7 @@
     <ROW Action="AI_ResolveKnownFolders" Type="1" Source="aicustact.dll" Target="AI_ResolveKnownFolders"/>
     <ROW Action="AI_SHOW_LOG" Type="65" Source="aicustact.dll" Target="LaunchLogFile" WithoutSeq="true"/>
     <ROW Action="AI_STORE_LOCATION" Type="51" Source="ARPINSTALLLOCATION" Target="[APPDIR]"/>
-    <ROW Action="PowerShellScriptFile" Type="1025" Source="PowerShellScriptLauncher.dll" Target="RunPowerShellFileScript" Options="134217729" AdditionalSeq="AI_DATA_SETTER_PowerShellScriptFile"/>
+    <ROW Action="PowerShellScriptFile" Type="1025" Source="PowerShellScriptLauncher.dll" Target="RunPowerShellFileScript" Options="134225921" AdditionalSeq="AI_DATA_SETTER_PowerShellScriptFile"/>
     <ROW Action="SET_APPDIR" Type="307" Source="APPDIR" Target="[ProgramFilesFolder][Manufacturer]\[ProductName]"/>
     <ROW Action="SET_SHORTCUTDIR" Type="307" Source="SHORTCUTDIR" Target="[ProgramMenuFolder][ProductName]"/>
     <ROW Action="SET_TARGETDIR_TO_APPDIR" Type="51" Source="TARGETDIR" Target="[APPDIR]"/>
@@ -228,8 +230,8 @@
     <ROW Action="AI_PREPARE_UPGRADE" Condition="AI_UPGRADE=&quot;No&quot; AND (Not Installed)" Sequence="1399"/>
     <ROW Action="AI_ResolveKnownFolders" Sequence="52"/>
     <ROW Action="AI_EnableDebugLog" Sequence="51"/>
-    <ROW Action="PowerShellScriptFile" Condition="( ( NOT Installed ) OR ( Installed AND REMOVE &lt;&gt; &quot;ALL&quot; AND AI_INSTALL_MODE &lt;&gt; &quot;Remove&quot; ) )" Sequence="5970"/>
-    <ROW Action="AI_DATA_SETTER_PowerShellScriptFile" Condition="( ( NOT Installed ) OR ( Installed AND REMOVE &lt;&gt; &quot;ALL&quot; AND AI_INSTALL_MODE &lt;&gt; &quot;Remove&quot; ) )" Sequence="5969"/>
+    <ROW Action="PowerShellScriptFile" Condition="( ( NOT Installed ) OR ( Installed AND REMOVE &lt;&gt; &quot;ALL&quot; AND AI_INSTALL_MODE &lt;&gt; &quot;Remove&quot; ) )" Sequence="6580"/>
+    <ROW Action="AI_DATA_SETTER_PowerShellScriptFile" Condition="( ( NOT Installed ) OR ( Installed AND REMOVE &lt;&gt; &quot;ALL&quot; AND AI_INSTALL_MODE &lt;&gt; &quot;Remove&quot; ) )" Sequence="6579"/>
   </COMPONENT>
   <COMPONENT cid="caphyon.advinst.msicomp.MsiInstallUISequenceComponent">
     <ROW Action="AI_PRESERVE_INSTALL_TYPE" Sequence="199"/>
@@ -251,6 +253,14 @@
     <ROW Registry="ProductName" Root="-1" Key="Software\[Manufacturer]\[ProductName]" Name="\"/>
     <ROW Registry="Software" Root="-1" Key="Software" Name="\"/>
     <ROW Registry="Version" Root="-1" Key="Software\[Manufacturer]\[ProductName]" Name="Version" Value="[ProductVersion]" Component_="ProductInformation"/>
+    <ROW Registry="ComercializAR_HKLM" Root="2" Key="SOFTWARE\GrañaCorp" Name="\" Component_="ProductInformation"/>
+    <ROW Registry="ComercializAR_AppKey" Root="2" Key="SOFTWARE\GrañaCorp\ComercializAR" Name="\" Component_="ProductInformation"/>
+    <ROW Registry="ComercializAR_SqlServer" Root="2" Key="SOFTWARE\GrañaCorp\ComercializAR" Name="SqlServer" Value="[SQLSERVERINSTANCE]" Component_="ProductInformation"/>
+    <ROW Registry="ComercializAR_Database" Root="2" Key="SOFTWARE\GrañaCorp\ComercializAR" Name="Database" Value="ComercializAR" Component_="ProductInformation"/>
+    <ROW Registry="ComercializAR_HKCU" Root="-1" Key="Software\GrañaCorp" Name="\" Component_="ProductInformation"/>
+    <ROW Registry="ComercializAR_HKCU_AppKey" Root="-1" Key="Software\GrañaCorp\ComercializAR" Name="\" Component_="ProductInformation"/>
+    <ROW Registry="ComercializAR_SqlServer_HKCU" Root="-1" Key="Software\GrañaCorp\ComercializAR" Name="SqlServer" Value="[SQLSERVERINSTANCE]" Component_="ProductInformation"/>
+    <ROW Registry="ComercializAR_Database_HKCU" Root="-1" Key="Software\GrañaCorp\ComercializAR" Name="Database" Value="ComercializAR" Component_="ProductInformation"/>
   </COMPONENT>
   <COMPONENT cid="caphyon.advinst.msicomp.MsiShortsComponent">
     <ROW Shortcut="ProyectoTC2023" Directory_="SHORTCUTDIR" Name="PROYEC~1|ProyectoTC2023" Component_="GUI_PrimaryOutput" Target="[#ProyectoTC2023.exe]" Hotkey="0" IconIndex="0" ShowCmd="1"/>
@@ -298,8 +308,6 @@
     <ROW ProjectId="{87bea265-ce9c-4ad0-b17b-0b56909bd83e}" ProjectName="GUI" OutputGroup="References" OutputFile="Microsoft.SqlServer.Types.dll"/>
     <ROW ProjectId="{87bea265-ce9c-4ad0-b17b-0b56909bd83e}" ProjectName="GUI" OutputGroup="References" OutputFile="Newtonsoft.Json.dll_3"/>
     <ROW ProjectId="{87bea265-ce9c-4ad0-b17b-0b56909bd83e}" ProjectName="GUI" OutputGroup="References" OutputFile="Servicios.exe_3"/>
-    <ROW ProjectId="{87bea265-ce9c-4ad0-b17b-0b56909bd83e}" ProjectName="GUI" OutputGroup="References" OutputFile="EnvDTE.dll"/>
-    <ROW ProjectId="{87bea265-ce9c-4ad0-b17b-0b56909bd83e}" ProjectName="GUI" OutputGroup="References" OutputFile="stdole.dll"/>
     <ROW ProjectId="{87bea265-ce9c-4ad0-b17b-0b56909bd83e}" ProjectName="GUI" OutputGroup="ContentOutput" OutputFile="Manual_de_ayuda_ComercializAR.pdf"/>
     <ROW ProjectId="{87bea265-ce9c-4ad0-b17b-0b56909bd83e}" ProjectName="GUI" OutputGroup="ContentOutput" OutputFile="icon.ico"/>
     <ROW ProjectId="{87bea265-ce9c-4ad0-b17b-0b56909bd83e}" ProjectName="GUI" OutputGroup="ContentOutput" OutputFile="msvcr120.dll"/>

@@ -40,7 +40,7 @@ namespace CUL.Entidades {
         public bool tienePermiso(TipoPermiso tipoPermiso) {
             bool existe = false;
             foreach (var item in usuarioSesion.permisos) {
-                if (item.tipoPermiso.Equals(tipoPermiso))
+                if (item.tipoPermiso == tipoPermiso)
                     return true;
                 else {
                     existe = estaEnRol(item, tipoPermiso, existe);
@@ -50,7 +50,7 @@ namespace CUL.Entidades {
             return existe;
         }
         bool estaEnRol(Componente c, TipoPermiso tipoPermiso, bool existe) {
-            if (c.tipoPermiso.Equals(tipoPermiso))
+            if (c.tipoPermiso == tipoPermiso)
                 existe = true;
             else {
                 foreach (var item in c.hijos) {

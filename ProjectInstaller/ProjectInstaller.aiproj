@@ -58,6 +58,12 @@
     <Content Include="InstallDatabase.ps1">
       <SubType>Content</SubType>
     </Content>
+    <Content Include="ComercializAR.sql">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="SqlServerInstanceDlg.aip">
+      <SubType>Content</SubType>
+    </Content>
   </ItemGroup>
   <Target Name="Build">
     <Exec Command="&quot;C:\Program Files (x86)\Caphyon\Advanced Installer 24.2.1\bin\x86\advinst.exe&quot; /build &quot;$(MSBuildProjectDirectory)\ProjectInstaller.aip&quot;"

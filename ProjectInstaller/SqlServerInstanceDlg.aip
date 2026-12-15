@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<FRAGMENT Type="ReadOnly" Language="en">
+  <COMPONENT cid="caphyon.advinst.msicomp.MsiControlComponent">
+    <ROW Dialog_="SqlServerInstanceDlg" Control="Next" Type="PushButton" X="236" Y="243" Width="56" Height="17" Attributes="3" Text="[ButtonText_Next]" Order="100" TextLocId="-" Options="1"/>
+    <ROW Dialog_="SqlServerInstanceDlg" Control="Cancel" Type="PushButton" X="304" Y="243" Width="56" Height="17" Attributes="3" Text="[ButtonText_Cancel]" Order="200" TextLocId="-" Options="1"/>
+    <ROW Dialog_="SqlServerInstanceDlg" Control="Back" Type="PushButton" X="180" Y="243" Width="56" Height="17" Attributes="3" Text="[ButtonText_Back]" Order="300" TextLocId="-" Options="1"/>
+    <ROW Dialog_="SqlServerInstanceDlg" Control="BannerBitmap" Type="Bitmap" X="0" Y="0" Width="370" Height="44" Attributes="1048577" Text="[BannerBitmap]" Order="400"/>
+    <ROW Dialog_="SqlServerInstanceDlg" Control="BannerLine" Type="Line" X="0" Y="44" Width="372" Height="0" Attributes="1" Order="500"/>
+    <ROW Dialog_="SqlServerInstanceDlg" Control="BottomLine" Type="Line" X="5" Y="234" Width="368" Height="0" Attributes="1" Order="600"/>
+    <ROW Dialog_="SqlServerInstanceDlg" Control="Title" Type="Text" X="15" Y="6" Width="280" Height="15" Attributes="196611" TextStyle="[DlgTitleFont]" Order="700" Text="SQL Server instance"/>
+    <ROW Dialog_="SqlServerInstanceDlg" Control="Description" Type="Text" X="25" Y="23" Width="320" Height="30" Attributes="196611" Order="800" Text="Enter the database engine instance for ComercializAR."/>
+    <ROW Dialog_="SqlServerInstanceDlg" Control="HelpText" Type="Text" X="25" Y="70" Width="320" Height="50" Attributes="3" Order="900" Text="Examples: .\SQLEXPRESS, (localdb)\MSSQLLocalDB, SERVER\INSTANCE, or . for the default instance. Use AUTO to detect automatically during installation."/>
+    <ROW Dialog_="SqlServerInstanceDlg" Control="InstanceLabel" Type="Text" X="25" Y="130" Width="80" Height="11" Attributes="196611" Order="1000" Text="Instance:"/>
+    <ROW Dialog_="SqlServerInstanceDlg" Control="InstanceEdit" Type="Edit" X="25" Y="143" Width="319" Height="18" Attributes="3" Property="SQLSERVERINSTANCE" Order="1100"/>
+    <ROW Dialog_="SqlServerInstanceDlg" Control="Logo" Type="Text" X="4" Y="228" Width="70" Height="12" Attributes="1" Order="1200" TextLocId="Control.Text.FolderDlg#Logo"/>
+  </COMPONENT>
+  <COMPONENT cid="caphyon.advinst.msicomp.MsiControlEventComponent">
+    <ROW Dialog_="SqlServerInstanceDlg" Control_="Cancel" Event="SpawnDialog" Argument="CancelDlg" Condition="1" Ordering="100"/>
+  </COMPONENT>
+  <COMPONENT cid="caphyon.advinst.msicomp.MsiDialogComponent">
+    <ROW Dialog="SqlServerInstanceDlg" HCentering="50" VCentering="50" Width="370" Height="270" Attributes="3" Control_Default="Next" Control_Cancel="Cancel" Title="[ProductName] Setup"/>
+  </COMPONENT>
+</FRAGMENT>

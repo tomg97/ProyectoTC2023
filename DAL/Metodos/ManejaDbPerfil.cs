@@ -199,42 +199,67 @@ namespace DAL.Metodos {
                     cmd2.Parameters.AddWithValue("@nomUsu", u.nomUsu);
                     connection.Open();
 
-                    var reader = cmd2.ExecuteReader();
-                    u.permisos.Clear();
-                    while (reader.Read()) {
-                        int idp = Convert.ToInt32(reader["idPermiso"]);
-                        string nombrep = reader["nombre"].ToString();
+                    using (var reader = cmd2.ExecuteReader()) {
+                        u.permisos.Clear();
+                        
+                        // Validate that required columns exist
+                        int idPermisoOrdinal = GetOrdinal(reader, "idPermiso");
+                        int nombreOrdinal = GetOrdinal(reader, "nombre");
+                        int permisoOrdinal = GetOrdinal(reader, "permiso");
 
-                        var permisop = String.Empty;
-                        if (reader["permiso"] != DBNull.Value)
-                            permisop = reader["permiso"].ToString();
+                        if (idPermisoOrdinal < 0 || nombreOrdinal < 0 || permisoOrdinal < 0) {
+                            throw new InvalidOperationException($"Stored procedure 'TraerPermisosByUsuario' did not return expected columns. Expected: idPermiso, nombre, permiso");
+                        }
 
-                        Componente c1;
-                        if (!String.IsNullOrEmpty(permisop)) {
-                            c1 = new Permiso();
-                            c1.id = idp;
-                            c1.nombre = nombrep;
-                            c1.tipoPermiso = (TipoPermiso)Enum.Parse(typeof(TipoPermiso), permisop);
-                            u.permisos.Add(c1);
-                        } else {
-                            c1 = new Familia();
-                            c1.id = idp;
-                            c1.nombre = nombrep;
+                        while (reader.Read()) {
+                            try {
+                                int idp = Convert.ToInt32(reader.GetValue(idPermisoOrdinal));
+                                string nombrep = reader.GetValue(nombreOrdinal).ToString();
 
-                            var f = GetAll("=" + idp);
+                                var permisop = String.Empty;
+                                if (reader.GetValue(permisoOrdinal) != DBNull.Value)
+                                    permisop = reader.GetValue(permisoOrdinal).ToString();
 
-                            foreach (var familia in f) {
-                                c1.agregar(familia);
+                                Componente c1;
+                                if (!String.IsNullOrEmpty(permisop)) {
+                                    c1 = new Permiso();
+                                    c1.id = idp;
+                                    c1.nombre = nombrep;
+                                    c1.tipoPermiso = (TipoPermiso)Enum.Parse(typeof(TipoPermiso), permisop);
+                                    u.permisos.Add(c1);
+                                } else {
+                                    c1 = new Familia();
+                                    c1.id = idp;
+                                    c1.nombre = nombrep;
+
+                                    var f = GetAll("=" + idp);
+
+                                    foreach (var familia in f) {
+                                        c1.agregar(familia);
+                                    }
+                                    u.permisos.Add(c1);
+                                }
+                            } catch (Exception ex) {
+                                Console.WriteLine($"Error processing row for user '{u.nomUsu}': {ex.Message}");
+                                throw;
                             }
-                            u.permisos.Add(c1);
                         }
                     }
-                    reader.Close();
                 }
             } catch (Exception ex) {
-                Console.WriteLine("An error occurred: " + ex.Message);
+                Console.WriteLine($"An error occurred in FillUserComponents for user '{u.nomUsu}': {ex.Message}");
+                throw;
             }
         }
+
+        private int GetOrdinal(SqlDataReader reader, string columnName) {
+            try {
+                return reader.GetOrdinal(columnName);
+            } catch {
+                return -1;
+            }
+        }
+
         public void FillFamilyComponents(Familia familia) {
             familia.vaciarHijos();
             foreach (var item in GetAll("=" + familia.id)) {
